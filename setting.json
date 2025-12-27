@@ -13,86 +13,173 @@
   "explorer.confirmDelete": false,
   "markdown-pdf.chrome": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
 
-  //关于vim的配置文件,参考：https://zhuanlan.zhihu.com/p/188499395
-  "vim.commandLineModeKeyBindingsNonRecursive": [],
-  "vim.insertModeKeyBindings": [],
-  "editor.lineNumbers": "relative",
-  // 定义空格键为我的前置键
-  "vim.leader": "<space>",
-  "vim.vimrc.enable": true,
+  // -------vim配置分割线---------------------------------------------------------------------------------
+  //关于vim的配置文件,也可以参考：https://zhuanlan.zhihu.com/p/188499395
+  /* --- 基础显示设置 --- */
+  "editor.lineNumbers": "relative", // 启用相对行号，方便使用 5j, 10k 等命令跳转
+  "vim.hlsearch": true, // 高亮搜索到的所有匹配项
+
+  /* --- 核心控制设置 --- */
+  "vim.leader": "<space>", // 定义【空格键】为前置快捷键 (Leader Key)
   "vim.handleKeys": {
-    "<C-a>": false,
-    "<C-f>": false,
-    "<C-n>": false,
-    "<C-c>": false
+    "<C-a>": false, // 禁用 Vim 对 Ctrl+A 的拦截（交给 VS Code 全选）
+    "<C-f>": false, // 禁用 Vim 对 Ctrl+F 的拦截（交给 VS Code 搜索）
+    "<C-n>": false, // 禁用 Vim 对 Ctrl+N 的拦截（交给 VS Code 新建文件）
+    "<C-c>": false // 禁用 Vim 对 Ctrl+C 的拦截（交给 VS Code 复制）
   },
-  "vim.hlsearch": true,
+
+  /* --- 普通模式 (Normal Mode) 快捷键 --- */
   "vim.normalModeKeyBindingsNonRecursive": [
+    // --- 屏幕滚动与搜索 ---
     {
       "before": ["<C-d>"],
-      "after": ["<C-d>", "z", "z"]
+      "after": ["<C-d>", "z", "z"],
+      "remarks": "向下翻页并让光标居中"
     },
     {
       "before": ["<C-u>"],
-      "after": ["<C-u>", "z", "z"]
+      "after": ["<C-u>", "z", "z"],
+      "remarks": "向上翻页并让光标居中"
     },
     {
       "before": ["n"],
-      "after": ["n", "z", "z", "z", "v"]
+      "after": ["n", "z", "z", "z", "v"],
+      "remarks": "跳到下一个搜索结果并居中，同时打开可能的折叠"
     },
     {
       "before": ["N"],
-      "after": ["N", "z", "z", "z", "v"]
+      "after": ["N", "z", "z", "z", "v"],
+      "remarks": "跳到上一个搜索结果并居中，同时打开可能的折叠"
     },
-    // NAVIGATION
-    // switch b/w buffers
-    { "before": ["<S-h>"], "commands": [":bprevious"] },
-    { "before": ["<S-l>"], "commands": [":bnext"] },
 
-    // splits
-    { "before": ["leader", "v"], "commands": [":vsplit"] }, // 垂直分屏
-    { "before": ["leader", "s"], "commands": [":split"] }, // 水平分屏
-    { "before": ["<C-h>"], "after": ["<C-w>", "h"] },
-    { "before": ["<C-j>"], "after": ["<C-w>", "j"] },
-    { "before": ["<C-k>"], "after": ["<C-w>", "k"] },
-    { "before": ["<C-l>"], "after": ["<C-w>", "l"] },
+    // --- 标签页 (Buffer) 切换 ---
+    {
+      "before": ["<S-h>"],
+      "commands": [":bprevious"],
+      "remarks": "大写 H: 切换到上一个标签页"
+    },
+    {
+      "before": ["<S-l>"],
+      "commands": [":bnext"],
+      "remarks": "大写 L: 切换到下一个标签页"
+    },
 
-    // NICE TO HAVE
-    { "before": ["leader", "w"], "commands": [":w!"] },
-    { "before": ["leader", "q"], "commands": [":q!"] },
-    { "before": ["leader", "x"], "commands": [":x!"] },
+    // --- 分屏管理 ---
+    {
+      "before": ["leader", "v"],
+      "commands": [":vsplit"],
+      "remarks": "空格+v: 垂直分屏"
+    },
+    {
+      "before": ["leader", "s"],
+      "commands": [":split"],
+      "remarks": "空格+s: 水平分屏"
+    },
+    {
+      "before": ["<C-h>"],
+      "after": ["<C-w>", "h"],
+      "remarks": "Ctrl+h: 光标跳到左侧分屏"
+    },
+    {
+      "before": ["<C-j>"],
+      "after": ["<C-w>", "j"],
+      "remarks": "Ctrl+j: 光标跳到下方分屏"
+    },
+    {
+      "before": ["<C-k>"],
+      "after": ["<C-w>", "k"],
+      "remarks": "Ctrl+k: 光标跳到上方分屏"
+    },
+    {
+      "before": ["<C-l>"],
+      "after": ["<C-w>", "l"],
+      "remarks": "Ctrl+l: 光标跳到右侧分屏"
+    },
+
+    // --- 文件操作 ---
+    {
+      "before": ["leader", "w"],
+      "commands": [":w!"],
+      "remarks": "空格+w: 保存文件"
+    },
+    {
+      "before": ["leader", "q"],
+      "commands": [":q!"],
+      "remarks": "空格+q: 退出 (不保存)"
+    },
+    {
+      "before": ["leader", "x"],
+      "commands": [":x!"],
+      "remarks": "空格+x: 保存并退出"
+    },
+    {
+      "before": ["leader", "p"],
+      "commands": ["workbench.action.quickOpen"],
+      "remarks": "空格+p: 快速打开文件 (P为Project)"
+    },
+
+    // --- 代码诊断与快速修复 ---
     {
       "before": ["[", "d"],
-      "commands": ["editor.action.marker.prev"]
+      "commands": ["editor.action.marker.prev"],
+      "remarks": "[d: 跳到上一个错误/警告"
     },
     {
       "before": ["]", "d"],
-      "commands": ["editor.action.marker.next"]
+      "commands": ["editor.action.marker.next"],
+      "remarks": "]d: 跳到下一个错误/警告"
     },
     {
-      "before": ["<leader>", "c", "a"],
-      "commands": ["editor.action.quickFix"]
+      "before": ["leader", "c", "a"],
+      "commands": ["editor.action.quickFix"],
+      "remarks": "空格+ca: 触发快速修复 (Code Action)"
     },
-    { "before": ["leader", "p"], "commands": ["workbench.action.quickOpen"] },
-    { "before": ["leader", "f"], "commands": ["editor.action.formatDocument"] },
+    {
+      "before": ["leader", "f"],
+      "commands": ["editor.action.formatDocument"],
+      "remarks": "空格+f: 格式化文档 (Format)"
+    },
     {
       "before": ["g", "h"],
-      "commands": ["editor.action.showDefinitionPreviewHover"]
+      "commands": ["editor.action.showDefinitionPreviewHover"],
+      "remarks": "gh: 显示悬停文档/类型提示 (Hover)"
     }
   ],
+
+  /* --- 可视模式 (Visual Mode - 选中代码后生效) --- */
   "vim.visualModeKeyBindings": [
-    // Stay in visual mode while indenting
-    // 进入v mod后， `<` 或者 `>` 可以整天缩进行块代码
-    { "before": ["<"], "commands": ["editor.action.outdentLines"] },
-    { "before": [">"], "commands": ["editor.action.indentLines"] },
-    // Move selected lines while staying in visual mode
-    // 进入v mod后， 大写J/K可以上移或下移选中行块代码
-    { "before": ["J"], "commands": ["editor.action.moveLinesDownAction"] },
-    { "before": ["K"], "commands": ["editor.action.moveLinesUpAction"] },
-    // toggle comment selection
-    // 进入v mod后， 注射选中行块代码
-    { "before": ["leader", "c"], "commands": ["editor.action.commentLine"] }
+    // --- 缩进控制 ---
+    {
+      "before": [">"],
+      "commands": ["editor.action.indentLines"],
+      "remarks": "选中后按 > : 向右缩进"
+    },
+    {
+      "before": ["<"],
+      "commands": ["editor.action.outdentLines"],
+      "remarks": "选中后按 < : 向左缩进"
+    },
+
+    // --- 行块移动 ---
+    {
+      "before": ["J"],
+      "commands": ["editor.action.moveLinesDownAction"],
+      "remarks": "选中后按大写 J : 将选中的整块代码下移"
+    },
+    {
+      "before": ["K"],
+      "commands": ["editor.action.moveLinesUpAction"],
+      "remarks": "选中后按大写 K : 将选中的整块代码上移"
+    },
+
+    // --- 注释控制 ---
+    {
+      "before": ["leader", "c"],
+      "commands": ["editor.action.commentLine"],
+      "remarks": "选中后按 空格+c : 批量注释/取消注释"
+    }
   ],
+  // -------vim配置分割线---------------------------------------------------------------------------------
 
   "editor.formatOnSave": true,
   "[solidity]": {
