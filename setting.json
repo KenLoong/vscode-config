@@ -1,0 +1,151 @@
+{
+  "workbench.colorTheme": "Default High Contrast",
+  "editor.fontSize": 22,
+  "terminal.integrated.fontSize": 24,
+  "editor.codeLensFontSize": 5,
+  "markdown.preview.fontSize": 24,
+  "chat.editor.fontSize": 24,
+  "notebook.markup.fontSize": 24,
+  "notebook.output.fontSize": 24,
+  "scm.inputFontSize": 24,
+  "code-runner.runInTerminal": true,
+  "workbench.iconTheme": "material-icon-theme",
+  "explorer.confirmDelete": false,
+  "markdown-pdf.chrome": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+
+  //关于vim的配置文件,参考：https://zhuanlan.zhihu.com/p/188499395
+  "vim.commandLineModeKeyBindingsNonRecursive": [],
+  "vim.insertModeKeyBindings": [],
+  "editor.lineNumbers": "relative",
+  // 定义空格键为我的前置键
+  "vim.leader": "<space>",
+  "vim.vimrc.enable": true,
+  "vim.handleKeys": {
+    "<C-a>": false,
+    "<C-f>": false,
+    "<C-n>": false,
+    "<C-c>": false
+  },
+  "vim.hlsearch": true,
+  "vim.normalModeKeyBindingsNonRecursive": [
+    {
+      "before": ["<C-d>"],
+      "after": ["<C-d>", "z", "z"]
+    },
+    {
+      "before": ["<C-u>"],
+      "after": ["<C-u>", "z", "z"]
+    },
+    {
+      "before": ["n"],
+      "after": ["n", "z", "z", "z", "v"]
+    },
+    {
+      "before": ["N"],
+      "after": ["N", "z", "z", "z", "v"]
+    },
+    // NAVIGATION
+    // switch b/w buffers
+    { "before": ["<S-h>"], "commands": [":bprevious"] },
+    { "before": ["<S-l>"], "commands": [":bnext"] },
+
+    // splits
+    { "before": ["leader", "v"], "commands": [":vsplit"] }, // 垂直分屏
+    { "before": ["leader", "s"], "commands": [":split"] }, // 水平分屏
+    { "before": ["<C-h>"], "after": ["<C-w>", "h"] },
+    { "before": ["<C-j>"], "after": ["<C-w>", "j"] },
+    { "before": ["<C-k>"], "after": ["<C-w>", "k"] },
+    { "before": ["<C-l>"], "after": ["<C-w>", "l"] },
+
+    // NICE TO HAVE
+    { "before": ["leader", "w"], "commands": [":w!"] },
+    { "before": ["leader", "q"], "commands": [":q!"] },
+    { "before": ["leader", "x"], "commands": [":x!"] },
+    {
+      "before": ["[", "d"],
+      "commands": ["editor.action.marker.prev"]
+    },
+    {
+      "before": ["]", "d"],
+      "commands": ["editor.action.marker.next"]
+    },
+    {
+      "before": ["<leader>", "c", "a"],
+      "commands": ["editor.action.quickFix"]
+    },
+    { "before": ["leader", "p"], "commands": ["workbench.action.quickOpen"] },
+    { "before": ["leader", "f"], "commands": ["editor.action.formatDocument"] },
+    {
+      "before": ["g", "h"],
+      "commands": ["editor.action.showDefinitionPreviewHover"]
+    }
+  ],
+  "vim.visualModeKeyBindings": [
+    // Stay in visual mode while indenting
+    // 进入v mod后， `<` 或者 `>` 可以整天缩进行块代码
+    { "before": ["<"], "commands": ["editor.action.outdentLines"] },
+    { "before": [">"], "commands": ["editor.action.indentLines"] },
+    // Move selected lines while staying in visual mode
+    // 进入v mod后， 大写J/K可以上移或下移选中行块代码
+    { "before": ["J"], "commands": ["editor.action.moveLinesDownAction"] },
+    { "before": ["K"], "commands": ["editor.action.moveLinesUpAction"] },
+    // toggle comment selection
+    // 进入v mod后， 注射选中行块代码
+    { "before": ["leader", "c"], "commands": ["editor.action.commentLine"] }
+  ],
+
+  "editor.formatOnSave": true,
+  "[solidity]": {
+    "editor.defaultFormatter": "NomicFoundation.hardhat-solidity"
+  },
+  "[javascript]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+
+  // go config
+  "go.formatTool": "gofmt",
+  "go.useLanguageServer": true,
+  // go配置，强行指定goroot目录，不然每次打开文件都有报错：https://github.com/golang/vscode-go/issues/971
+  "go.goroot": "/opt/homebrew/opt/go@1.22/libexec",
+  "go.testExplorer.showDynamicSubtestsInEditor": true,
+  "go.inferGopath": true,
+  /*
+    "go.autocompleteUnimportedPackages": true,
+    "go.gocodePackageLookupMode": "go",
+    "go.gotoSymbol.includeImports": true,
+    "go.useCodeSnippetsOnFunctionSuggest": true,
+    "go.useCodeSnippetsOnFunctionSuggestWithoutType": true,
+    */
+  "git.openRepositoryInParentFolders": "always",
+  "terminal.integrated.defaultProfile.osx": "zsh",
+  "redhat.telemetry.enabled": true,
+
+  // java设置编译版本
+  // 并在有多个版本的情况下，可以通过 settings.json 配置文件，设置 java.home 属性来指定所需的 JDK 路径。
+  "java.jdt.ls.java.home": "/opt/homebrew/Cellar/openjdk@17/17.0.14/libexec/openjdk.jdk/Contents/Home",
+  "java.configuration.runtimes": [
+    {
+      "name": "JavaSE-17",
+      "path": "/opt/homebrew/Cellar/openjdk@17/17.0.14/libexec/openjdk.jdk/Contents/Home",
+      "default": true
+    }
+  ],
+  "explorer.confirmDragAndDrop": false,
+  "solidity.telemetry": true,
+  "[json]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "diffEditor.ignoreTrimWhitespace": false,
+  "diffEditor.hideUnchangedRegions.enabled": true,
+  "explorer.confirmPasteNative": false,
+  "makefile.configureOnOpen": false,
+  "gitlens.graph.minimap.enabled": false,
+  "http.electronFetch": true,
+  "gitlens.terminalLinks.showDetailsView": false,
+  "gitlens.terminal.overrideGitEditor": false,
+  "python.createEnvironment.trigger": "off",
+  "hexeditor.columnWidth": 32,
+  "hexeditor.showDecodedText": true,
+  "hexeditor.defaultEndianness": "little",
+  "hexeditor.inspectorType": "aside"
+}
