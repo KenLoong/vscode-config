@@ -148,6 +148,11 @@
 
   /* --- 可视模式 (Visual Mode - 选中代码后生效) --- */
   "vim.visualModeKeyBindings": [
+    {
+      "before": ["<leader>", "p"],
+      "after": ["\"", "_", "d", "P"],
+      "remarks": "删除当前选中的内容，并把它们扔进黑洞（不进入任何剪贴板，不覆盖你之前复制的内容）"
+    },
     // --- 缩进控制 ---
     {
       "before": [">"],
